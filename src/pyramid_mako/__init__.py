@@ -8,7 +8,6 @@ from mako.exceptions import (
     text_error_template,
 )
 from mako.lookup import TemplateLookup
-from pyramid.asset import abspath_from_asset_spec
 from pyramid.path import AssetResolver
 from pyramid.settings import asbool, aslist
 
@@ -201,10 +200,11 @@ def parse_options_from_settings(settings, settings_prefix, maybe_dotted):
         # Since we parse a value that comes from an .ini config,
         # we treat whitespaces and newline characters equally as list item separators.
         directories = aslist(directories, flatten=True)
-    directories = [abspath_from_asset_spec(d) for d in directories]
+    resolver = AssetResolver("__main__")
+    directories = [resolver.resolve(d).abspath() for d in directories]
 
     if module_directory is not None:
-        module_directory = abspath_from_asset_spec(module_directory)
+        module_directory = resolver.resolve(module_directory).abspath()
 
     if error_handler is not None:
         error_handler = maybe_dotted(error_handler)

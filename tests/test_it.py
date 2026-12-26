@@ -129,6 +129,25 @@ class TestIntegrationWithPreprocessorSettings(unittest.TestCase):
         self.assertTrue(self.settings["replace_Hello"] in rendered)
 
 
+class TestImports(unittest.TestCase):
+    def test_no_abspath_from_asset_spec_deprecation_warning(self):
+        import importlib
+        import warnings
+
+        import pyramid_mako
+
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            importlib.reload(pyramid_mako)
+        messages = [
+            str(w.message) for w in caught if issubclass(w.category, DeprecationWarning)
+        ]
+        self.assertFalse(
+            any("abspath_from_asset_spec" in message for message in messages),
+            messages,
+        )
+
+
 class Test_parse_options_from_settings(Base, unittest.TestCase):
     def _callFUT(self, settings, settings_prefix="mako."):
         from pyramid_mako import parse_options_from_settings
