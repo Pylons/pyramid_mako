@@ -1,6 +1,9 @@
 unreleased
 ==========
 
+- Stop importing the deprecated ``pyramid.asset.abspath_from_asset_spec``
+  helper; resolve asset specs with ``pyramid.path.AssetResolver`` instead.
+
 1.2 (2026-11-23)
 ================
 
